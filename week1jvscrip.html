@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        massmark<input  type="text" id="massmark"> <br>
+        massjonh<input  type="text" id="massjonh"><br>
+        heighmark<input  type="text" id="heighmark"><br>
+        heighjonh<input  type="text" id="heighjonh"><br>
+        <button type="button" id="call">Call</button>
+        result <input type="text" id="result" readonly>
+    </div>
+    
+    <script>
+        var call=document.getElementById("call");
+        call.onclick=function(){
+            var massmark=Number(document.getElementById("massmark").value)
+            var massjonh=Number(document.getElementById("massjonh").value)
+            var heighmark=Number(document.getElementById("heighmark").value)
+            var heighjonh=Number(document.getElementById("heighjonh").value)
+            var BMImark=massmark/(heighmark**2)
+            var BMIjonh=massjonh/(heighjonh**2)
+            console.log(BMImark)
+            console.log(BMIjonh)
+            var text = "";
+
+            if (BMImark > BMIjonh) {
+                text = "Mark co BMI cao hon John";
+            } else if (BMIjonh > BMImark) {
+                text = "John co BMI cao hon Mark";
+            } else {
+                text = "Mark va John co BMI bang nhau";
+            }
+
+            document.getElementById("result").value =
+                text +
+                " (Mark: " + BMImark.toFixed(2) +
+                ", John: " + BMIjonh.toFixed(2) + ")";
+        };
+        
+        
+
+    </script>
+</body>
+</html>
