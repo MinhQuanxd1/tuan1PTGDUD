@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gymnastics Double Score</title>
+</head>
+<body>
+
+    <h2>Dolphins vs Koalas</h2>
+
+    <h3>Dolphins</h3>
+    <input type="number" id="d1" placeholder="Score 1">
+    <input type="number" id="d2" placeholder="Score 2">
+    <input type="number" id="d3" placeholder="Score 3">
+
+    <h3>Koalas</h3>
+    <input type="number" id="k1" placeholder="Score 1">
+    <input type="number" id="k2" placeholder="Score 2">
+    <input type="number" id="k3" placeholder="Score 3">
+
+    <br><br>
+    <button onclick="run()">Check Winner</button>
+
+
+
+    <script>
+        const calcAverage = (a, b, c) => (a + b + c) / 3;
+        function checkWinner(avgDolphins, avgKoalas) {
+            if (avgDolphins >= 2 * avgKoalas) {
+                console.log(
+                    `Dolphins win (${avgDolphins.toFixed(1)} vs. ${avgKoalas.toFixed(1)})`
+                );
+            } else if (avgKoalas >= 2 * avgDolphins) {
+                console.log(
+                    `Koalas win (${avgKoalas.toFixed(1)} vs. ${avgDolphins.toFixed(1)})`
+                );
+            } else {
+                console.log("No team wins!");
+            }
+        }
+
+        function run() {
+            const d1 = Number(document.getElementById("d1").value);
+            const d2 = Number(document.getElementById("d2").value);
+            const d3 = Number(document.getElementById("d3").value);
+
+            const k1 = Number(document.getElementById("k1").value);
+            const k2 = Number(document.getElementById("k2").value);
+            const k3 = Number(document.getElementById("k3").value);
+
+            if (
+                d1 <= 0 || d2 <= 0 || d3 <= 0 ||
+                k1 <= 0 || k2 <= 0 || k3 <= 0
+            ) {
+                console.log("Please enter valid scores!");
+                return;
+            }
+
+            const avgDolphins = calcAverage(d1, d2, d3);
+            const avgKoalas = calcAverage(k1, k2, k3);
+
+            checkWinner(avgDolphins, avgKoalas);
+        }
+    </script>
+
+</body>
+</html>
