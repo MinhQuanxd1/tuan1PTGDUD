@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gymnastics Teams</title>
+</head>
+<body>
+
+    <h2>Gymnastics Competition</h2>
+    <button onclick="runCompetition()">Run Competition</button>
+
+    <script>
+        function calcAverage(score1, score2, score3) {
+            return (score1 + score2 + score3) / 3;
+        }
+
+        function checkWinner(dolphinsAvg, koalasAvg) {
+            if (dolphinsAvg > koalasAvg && dolphinsAvg >= 100) {
+                console.log(
+                    `Dolphins win  `
+                );
+            } else if (koalasAvg > dolphinsAvg && koalasAvg >= 100) {
+                console.log(
+                    `Koalas win  `
+                );
+            } else if (
+                dolphinsAvg === koalasAvg &&
+                dolphinsAvg >= 100 &&
+                koalasAvg >= 100
+            ) {
+                console.log(
+                    `Hoa `
+                );
+            } else {
+                console.log("khong co team nao thang");
+            }
+        }
+
+        function runCompetition() {
+            console.clear();
+
+            console.log("=== DATA 1 ===");
+            let dolphinsAvg = calcAverage(96, 108, 89);
+            let koalasAvg = calcAverage(88, 91, 110);
+            checkWinner(dolphinsAvg, koalasAvg);
+
+            console.log("=== BONUS 1 ===");
+            dolphinsAvg = calcAverage(97, 112, 101);
+            koalasAvg = calcAverage(109, 95, 123);
+            checkWinner(dolphinsAvg, koalasAvg);
+
+            console.log("=== BONUS 2 ===");
+            dolphinsAvg = calcAverage(97, 112, 101);
+            koalasAvg = calcAverage(109, 95, 106);
+            checkWinner(dolphinsAvg, koalasAvg);
+        }
+    </script>
+
+</body>
+</html>
